@@ -182,7 +182,7 @@ export default function Users() {
       .sort((a, b) => {
         const createdA = Date.parse(a.created_time) || 0;
         const createdB = Date.parse(b.created_time) || 0;
-        return createdB - createdA || b.id - a.id;
+        return createdA - createdB || a.id - b.id;
       });
   }, [users, roleFilter, backupById]);
   const pages = Math.max(1, Math.ceil(filteredUsers.length / PAGE_SIZE));

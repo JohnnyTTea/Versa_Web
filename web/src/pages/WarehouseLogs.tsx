@@ -4,6 +4,7 @@ import WarehouseLogDatePicker from "../components/WarehouseLogDatePicker";
 type WarehouseLogRow = {
   user_id: number;
   username: string;
+  user_name: string;
   tracking_number: string;
   shipvia?: string | null;
   freight?: string | null;
@@ -25,10 +26,10 @@ type SummaryRow = {
 
 function toCsv(rows: WarehouseLogRow[]) {
   const lines = [
-    ["Index", "User", "Tracking Number", "Ship Via", "Freight", "Packed Date", "Packed At"],
+    ["Index", "User Name", "Tracking Number", "Ship Via", "Freight", "Packed Date", "Packed At"],
     ...rows.map((row, index) => [
       index + 1,
-      row.username,
+      row.user_name,
       row.tracking_number,
       row.shipvia || "",
       row.freight || "",
@@ -269,7 +270,7 @@ export default function WarehouseLogs() {
               <thead style={{ background: "#f8fafc" }}>
                 <tr>
                   <th scope="col" style={{ textAlign: "center", padding: "10px 12px", color: "#334155", fontSize: 12 }}>Index</th>
-                  <th scope="col" style={{ textAlign: "center", padding: "10px 12px", color: "#334155", fontSize: 12 }}>User</th>
+                  <th scope="col" style={{ textAlign: "center", padding: "10px 12px", color: "#334155", fontSize: 12 }}>User Name</th>
                   <th scope="col" style={{ textAlign: "center", padding: "10px 12px", color: "#334155", fontSize: 12 }}>Tracking Number</th>
                   <th scope="col" style={{ textAlign: "center", padding: "10px 12px", color: "#334155", fontSize: 12 }}>Ship Via</th>
                   <th scope="col" style={{ textAlign: "center", padding: "10px 12px", color: "#334155", fontSize: 12 }}>Freight</th>
@@ -280,7 +281,7 @@ export default function WarehouseLogs() {
                 {records.length ? records.map((row, index) => (
                   <tr key={`${row.username}-${row.tracking_number}-${row.packed_at}-${index}`} style={{ borderTop: "1px solid #e2e8f0" }}>
                     <td style={{ textAlign: "center", verticalAlign: "middle", padding: "10px 12px", color: "#475569" }}>{index + 1}</td>
-                    <td style={{ textAlign: "center", verticalAlign: "middle", padding: "10px 12px", color: "#0f172a" }}>{row.username}</td>
+                    <td style={{ textAlign: "center", verticalAlign: "middle", padding: "10px 12px", color: "#475569" }}>{row.user_name}</td>
                     <td style={{ textAlign: "center", verticalAlign: "middle", whiteSpace: "nowrap", padding: "10px 12px", color: "#0f172a", fontWeight: 600 }}>{row.tracking_number}</td>
                     <td style={{ textAlign: "center", verticalAlign: "middle", padding: "10px 12px", color: "#475569" }}>{row.shipvia || "—"}</td>
                     <td style={{ textAlign: "center", verticalAlign: "middle", padding: "10px 12px", color: "#475569" }}>{row.freight || "—"}</td>

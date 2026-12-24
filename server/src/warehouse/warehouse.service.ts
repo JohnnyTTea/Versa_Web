@@ -232,11 +232,14 @@ export class WarehouseService {
     const filterUsername = (username || '').trim();
 
     const sql = `
-      SELECT user_id, username, tracking_number, shipvia, freight, packed_date, packed_at
-      FROM warehouse_packer_scan
-      WHERE packed_date = ?
-      ${filterUsername ? 'AND username = ? ' : ''}
-      ORDER BY packed_at DESC, id DESC
+      SELECT scan.user_id, scan.username,
+        COALESCE(NULLIF(CONCAT_WS(' ', NULLIF(TRIM(u.first_name), ''), NULLIF(TRIM(u.last_name), '')), ''), scan.username) AS user_name,
+        scan.tracking_number, scan.shipvia, scan.freight, scan.packed_date, scan.packed_at
+      FROM warehouse_packer_scan scan
+      LEFT JOIN users u ON u.id = scan.user_id
+      WHERE scan.packed_date = ?
+      ${filterUsername ? 'AND scan.username = ? ' : ''}
+      ORDER BY scan.packed_at DESC, scan.id DESC
     `;
 
     const params: any[] = [targetDate];
