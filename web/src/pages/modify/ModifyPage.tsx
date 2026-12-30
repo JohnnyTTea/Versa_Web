@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import "../../styles/Modify.css";
+import "../../styles/modify.css";
 import "../../styles/report.css";
 import { trackUserEvent } from "../../utils/userLog";
 
