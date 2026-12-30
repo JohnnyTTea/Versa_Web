@@ -23,7 +23,7 @@ async function bootstrap() {
 
   app.use(
     session({
-      secret: 'versa_secret_change_me',
+      secret: process.env.SESSION_SECRET!,
       resave: false,
       saveUninitialized: false,
       cookie: {
