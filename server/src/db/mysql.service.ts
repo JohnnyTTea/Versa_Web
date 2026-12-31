@@ -46,8 +46,8 @@ export class MysqlService implements OnModuleDestroy {
     TSHIPPER: {
       host: process.env.TSHIPPER_DB_HOST!,
       port: Number(process.env.TSHIPPER_DB_HOST || 3306),
-      user: process.env.AIS_DB_USER!,
-      password: process.env.AIS_DB_PASS!,
+      user: process.env.TSHIPPER_DB_USER!,
+      password: process.env.TSHIPPER_DB_PASS!,
       waitForConnections: true,
       connectionLimit: 10,
       charset: 'utf8mb4',
